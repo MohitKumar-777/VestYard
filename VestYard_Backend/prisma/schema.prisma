@@ -1,0 +1,172 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model userbase {
+  user_id         String    @id @default(uuid())
+  isGoogleUser    Boolean   @default(false)
+  username        String?   @unique
+  name            String?   // Manually entered, nullable until updated
+  email           String    @unique
+  phone_number    String?   @unique // OTP verified before update
+  phone_verified  Boolean   @default(false)
+  password        String
+  profile_picture String?   // Cloudinary URL
+  invested_amount Float     @default(0.0)
+  aadhar_kyc      Boolean   @default(false) // Will be used with DigiLocker later
+  invested_count  Int       @default(0) // Number of invested microbusinesses
+  created_at      DateTime  @default(now())
+  updated_at      DateTime  @updatedAt
+  role            String    @default("user")
+  addresses       address[]
+  Post            post[]
+  Like            like[]
+  Comment         comment[]
+  sentMessages    message[] @relation("SentMessages")
+  receipts        receipt[]
+  chatRooms       ChatRoom[] @relation("ChatRoomMembers")
+  Cart            Cart?
+  Review          Review[]
+}
+
+model address {
+  address_id        String    @id @default(uuid())
+  user_id           String
+  user              userbase  @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  type              String    // e.g., "home", "work"
+  formatted         String    // Full formatted address
+  lat               Float     // Latitude
+  lng               Float     // Longitude
+  created_at        DateTime  @default(now())
+  updated_at        DateTime  @updatedAt
+
+  @@unique([user_id, type])
+}
+
+model post {
+  post_id          String    @id @default(cuid())
+  content          String?   // Made optional to allow posts without text content
+  tag              String
+  attachments      Json?
+  authorId         String
+  author           userbase  @relation(fields: [authorId], references: [user_id])
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  Like             like[]
+  Comment          comment[]
+}
+
+model like {
+  id        String    @id @default(cuid())
+  userId    String
+  postId    String
+  type      String    // "LIKE" or "DISLIKE"
+  user      userbase  @relation(fields: [userId], references: [user_id])
+  post      post      @relation(fields: [postId], references: [post_id])
+  createdAt DateTime  @default(now())
+
+  @@unique([userId, postId])
+}
+
+model comment {
+  id        String    @id @default(cuid())
+  content   String
+  userId    String
+  postId    String
+  user      userbase  @relation(fields: [userId], references: [user_id])
+  post      post      @relation(fields: [postId], references: [post_id])
+  createdAt DateTime  @default(now())
+}
+
+model ChatRoom {
+  id          String    @id @default(cuid())
+  name        String?   // Optional name for group chats
+  isGroup     Boolean   @default(false) // True for group chats, false for DMs
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  members     userbase[] @relation("ChatRoomMembers")
+  messages    message[]
+}
+
+model message {
+  id         String    @id @default(cuid())
+  content    String?
+  fileUrl    String?
+  fileType   String?
+  fileName   String?
+  senderId   String
+  chatRoomId String    @default("dm:general") // Default to general chat room
+  createdAt  DateTime  @default(now())
+  sender     userbase  @relation("SentMessages", fields: [senderId], references: [user_id])
+  chatRoom   ChatRoom  @relation(fields: [chatRoomId], references: [id])
+  receipts   receipt[]
+}
+
+model receipt {
+  id        String    @id @default(cuid())
+  messageId String
+  userId    String
+  status    String    // "sent", "delivered", "read"
+  updatedAt DateTime  @updatedAt
+  message   message   @relation(fields: [messageId], references: [id])
+  user      userbase  @relation(fields: [userId], references: [user_id])
+
+  @@unique([messageId, userId])
+}
+
+model Product {
+  product_id   Int      @id @default(autoincrement())
+  name         String
+  slug         String   @unique
+  description  String?
+  price        Float
+  image_url    String?
+  stock        Int      @default(0)
+  category     String?
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+  CartItem     CartItem[]
+  Review       Review[]
+}
+
+model Cart {
+  cart_id    String     @id @default(uuid())
+  user_id    String     @unique
+  user       userbase   @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  items      CartItem[]
+  created_at DateTime   @default(now())
+  updated_at DateTime   @updatedAt
+}
+
+model CartItem {
+  cart_item_id String   @id @default(uuid())
+  cart_id      String
+  cart         Cart     @relation(fields: [cart_id], references: [cart_id], onDelete: Cascade)
+  product_id   Int
+  product      Product  @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
+  quantity     Int      @default(1)
+  created_at   DateTime @default(now())
+  updated_at   DateTime @updatedAt
+
+  @@unique([cart_id, product_id])
+}
+
+model Review {
+  review_id  String   @id @default(uuid())
+  product_id Int
+  product    Product  @relation(fields: [product_id], references: [product_id], onDelete: Cascade)
+  user_id    String
+  user       userbase @relation(fields: [user_id], references: [user_id], onDelete: Cascade)
+  rating     Int
+  content    String?
+  created_at DateTime @default(now())
+  updated_at DateTime @updatedAt
+}

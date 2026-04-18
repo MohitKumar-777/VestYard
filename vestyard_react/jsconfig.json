@@ -1,0 +1,34 @@
+{
+    "compilerOptions": {
+        "baseUrl": "src",
+        "paths": {
+            "components/*": [
+                "pages/store/components/*"
+            ],
+            "context/*": [
+                "pages/store/context/*"
+            ],
+            "layout/*": [
+                "pages/store/layout/*"
+            ],
+            "pages/*": [
+                "pages/store/pages/*"
+            ],
+            "services/*": [
+                "pages/store/services/*"
+            ],
+            "helpers/*": [
+                "pages/store/helpers/*"
+            ],
+            "api/*": [
+                "pages/store/api/*"
+            ],
+            "store/*": [
+                "pages/store/*"
+            ]
+        }
+    },
+    "include": [
+        "src"
+    ]
+}

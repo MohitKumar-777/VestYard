@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="new.css">
+</head>
+<body>
+    <header>
+    <nav>
+  <img src="text logo.png" alt="" class="logo">
+<input type="text" id="search" >
+  <div class="ct">
+<div class="init">Home</div>
+<div class="init">Explore</div> 
+<div class="init">About</div>
+<div class="init">Help</div>
+  </div>
+<div class="part">
+    <div id="bell"><img src="bell.png" alt=""></div>
+    <div id="msg"><img src="msg.png" alt=""></div>
+    <div class="pfp"><img src="ko.png" alt=""></div>
+</div>
+
+    </nav>
+
+        
+    </header>
+    
+    
+    <div class="select">
+     <div class="bar">
+      <div class="foptions">
+      <div class="homepage"> <img src="home.png" alt="" class="small" id="house">Home</div>
+     <div class="reit"><img src="buildin.png" alt="" class="small" id="reit">R.E.I.T</div>
+     <div class="SmallScaleBusiness"><img src="cart.png" alt="" class="small" id="ssb">SSB</div>
+     </div>
+     </div>
+
+    </div>
+
+    <div class="l3">
+        <div class="right">
+    <div class="profile">
+    <div class="t1">
+      <img src="ko.png" alt="">
+    
+    </div>
+  <div class="t2">
+    Arush dev
+  </div>
+    <div class="t3">
+    @Arushdevv
+  </div>
+   <div class="xo">
+   <div class="h1">2,321</div>
+   <div class="h1">644</div>
+   <div class="h1">71</div>
+
+   </div>
+  <div class="xo1">
+   <div class="h2">Followers</div>
+   <div class="h2">Following</div>
+   <div class="h2">posts</div>
+
+   </div>
+  <div class="edit">
+  <button id="edit">Edit profile</button>
+  </div>
+
+    </div>
+     <div class="sugg">
+<div class="shead">
+    Suggested For you 
+</div> 
+
+<div class="scont">
+<div class="s" id="s1">
+<div class="sp" ><img src="one.png" alt=""></div>
+<div class="name">Martin zen</div>
+</div>
+<div class="s"id="s2">
+<div class="sp" ><img src="two.png" alt=""></div>
+<div class="name">Robert Janop</div>
+
+</div>
+<div class="s" id="s3">
+    <div class="sp" ><img src="three.png" alt=""></div>
+<div class="name">Runil sam</div>
+</div>
+<div class="s" id="s4">
+    <div class="sp" ><img src="four.png" alt=""></div>
+<div class="name">Vizam kop</div>
+</div>
+</div>
+    </div>
+    </div>
+
+<div class="mid">
+ 
+    <div class="createpost">
+    <div class="cl1">
+   <div class="c1">
+ <img src="ko.png" alt="">
+    </div>
+    <input type="text" id="post" placeholder="Tell about something..">
+    </div>
+    <div class="cl2">
+    <!-- <div class="tag-selector">
+  <div class="reit-tag">REIT</div>
+  <div class="ssb-tag" data-tag="SSB">SSB</div>
+</div> -->
+      
+    </div>
+    <div class="optionstopost">
+      <div class="op"><img src="attach.png" alt="" class="imsize">File</div>
+      <div class="op"><img src="photo.png" alt="" class="imsize">Photo</div>
+      <div class="op"><img src="video.png" alt="" class="imsize">Video</div>
+     
+    </div>
+    <div class="sendpost" id="sendit">
+      Send
+    </div>
+ </div>
+  <div class="rpost">
+    <div class="postby">
+      <div class="ppic"><img src="one.png" alt="" class="picuser"></div>
+      <div class="nn">
+      <div class="pname">Martin Zen</div>
+      <div class="dname">@martin832</div>
+    </div>
+      
+    </div>
+
+<div class="userpost">
+  <div class="aboutpost">Got a decent earning from the icecream truck that i have established in my neighbour town , thinking 
+    implement more of these! Want to invest together or start one of yours? message me anytime !
+  </div>
+  <img src="som.jpg" alt="" id="userpost1">
+  <div class="postoptions">
+   
+    <div class="op1" id="like-btn" ><img src="push.png" alt="" class="prog" id="push" ><div class="in" id="pushn">0</div></div>
+    <div class="op1" id="dislike-btn"><img src="downarrow.png" alt=""class="prog" id="pull"><div class="in" id="pulln">0</div></div>
+    <div class="op1" id="comment-btn"><img src="cmt.png" alt=""class="prog" id="comment"><div class="in"id="cmtn">8</div></div>
+    <div class="op1" id="share-btn"><img src="share.png" alt=""class="prog" id="sharepost"></div>
+    <div class="op1" id="save-btn"><img src="saved.svg" alt=""class="prog" id="savepost"><div class="in" id="savedn">0</div></div>
+  </div>
+</div>
+  
+
+    
+ </div>
+
+</div>
+
+
+
+<div class="rightmain">
+  <div class="topr"><img src="newspaper.png" alt=""> Latest News</div>
+
+  <div class="boxnews">
+    <div class="innews"></div>
+    <div class="innews"></div>
+    <div class="innews"></div>
+    <div class="innews"></div>
+     <div class="innews"></div>
+    <div class="innews"></div>
+   
+  </div>
+</div>
+
+
+
+</div>
+
+
+
+
+ </div>
+ <!-- Socket.IO Client -->
+<script src="http://127.0.0.1:3000/socket.io/socket.io.js"></script>
+
+<!-- Feed Logic -->
+<script src="feed.js"></script>
+
+<!-- Your existing logic -->
+<script src="news.js"></script>
+
+<script src="home-button.js"></script>
+</body>
+</html>

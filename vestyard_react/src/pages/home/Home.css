@@ -1,0 +1,827 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* Lock page scrolling */
+body.home-page {
+  height: 100vh;
+  width: 100vw;
+  overflow: hidden;
+  position: fixed;
+  top: 0;
+  left: 0;
+  font-family: 'Poppins', sans-serif;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  transition: background-color 0.3s ease, color 0.3s ease;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+body.home-page::-webkit-scrollbar {
+  display: none;
+}
+
+/* ==============================================================
+   THEME VARIABLES – LIGHT & DARK
+   ============================================================== */
+:root,
+html.light {
+  --bg-primary: #ffffff;
+  --bg-secondary: #f8f9fa;
+  --bg-sidebar: #f1f3f4;
+  --bg-tertiary: #f1f3f4;
+  --text-primary: #000000;
+  --text-secondary: #666666;
+  --border: #e0e0e0;
+  --border-dark: #2d2d2d;
+  --shadow: rgba(0, 0, 0, 0.1);
+  --accent: #ff6b35;
+  --accent-hover: #e55a2b;
+}
+
+html.dark {
+  --bg-primary: #1a1a1a;
+  --bg-secondary: #1e1e1e;
+  --bg-sidebar: #111111;
+  --bg-tertiary: #111111;
+  --text-primary: #ffffff;
+  --text-secondary: #999999;
+  --border: #2d2d2d;
+  --border-dark: #2d2d2d;
+  --shadow: rgba(0, 0, 0, 0.3);
+  --accent: #ff6c2b;
+  --accent-hover: #e66a00;
+}
+
+/* ==============================================================
+   LAYOUT CONTAINERS
+   ============================================================== */
+.home-container {
+  background: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.home-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  border-bottom: 1px solid var(--border);
+  background: var(--bg-secondary);
+  flex-shrink: 0;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 1000;
+  transition: all 0.3s ease;
+}
+
+.logo {
+  font-size: 24px;
+  font-weight: bold;
+  color: var(--accent);
+  transition: color 0.3s ease;
+}
+
+.home-header nav {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.home-header nav a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-size: 16px;
+  transition: color 0.2s ease;
+}
+
+.home-header nav a:hover {
+  color: var(--accent);
+}
+
+.theme-switch-container {
+  display: flex;
+  align-items: center;
+}
+
+/* Main Content */
+.main-content {
+  display: flex;
+  flex: 1;
+  gap: 20px;
+  padding: 20px;
+  margin-top: 60px;
+  height: calc(100vh - 60px - 70px);
+  overflow: hidden;
+}
+
+/* ==============================================================
+   LEFT SIDEBAR (Desktop only)
+   ============================================================== */
+body.home-page .sidebar {
+  width: 325px;
+  background: var(--bg-sidebar);
+  border-radius: 12px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  max-height: calc(100vh - 60px - 70px);
+  transition: background-color 0.3s ease;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-secondary) transparent;
+}
+
+body.home-page .sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+body.home-page .sidebar::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 2px;
+}
+
+body.home-page .sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.profile-avatar {
+  width: 120px;
+  height: 120px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  margin-top: 10px;
+  transition: background-color 0.3s ease;
+}
+
+.sidebar h2 {
+  margin: 10px 0 0 0;
+  font-size: 20px;
+  font-weight: bold;
+  text-align: center;
+  color: var(--text-primary);
+}
+
+.handle {
+  color: var(--text-secondary);
+  font-size: 14px;
+  text-align: center;
+  margin: 0;
+}
+
+.stats {
+  display: flex;
+  justify-content: space-around;
+  width: 100%;
+  margin: 15px 0;
+}
+
+.stat {
+  text-align: center;
+}
+
+.number {
+  font-size: 20px;
+  font-weight: bold;
+  display: block;
+  color: var(--text-primary);
+}
+
+.label {
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.edit-profile-btn {
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 8px;
+  padding: 10px 20px;
+  font-weight: bold;
+  font-size: 16px;
+  cursor: pointer;
+  width: 100%;
+  transition: background-color 0.2s ease;
+}
+
+.edit-profile-btn:hover {
+  background: var(--accent-hover);
+}
+
+/* ==============================================================
+   MAIN FEED (Desktop)
+   ============================================================== */
+.feed {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  overflow-y: auto;
+  max-height: calc(100vh - 60px - 70px);
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-secondary) transparent;
+  min-width: 400px;
+}
+
+.feed::-webkit-scrollbar {
+  width: 4px;
+}
+
+.feed::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 2px;
+}
+
+.feed::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* ==============================================================
+/* ==============================================================
+   POST COMPOSER (Desktop)
+  color: #ff4444;
+  padding: 20px;
+  text-align: center;
+  font-weight: 500;
+  background: rgba(255, 68, 68, 0.1);
+  border-radius: 8px;
+  margin: 10px 0;
+}
+
+.avatar-placeholder {
+  width: 30px;
+  height: 30px;
+  background: var(--text-secondary);
+  border-radius: 50%;
+  transition: background-color 0.3s ease;
+}
+
+.composer-content {
+  flex: 1;
+}
+
+.composer-content textarea {
+  width: 100%;
+  background: transparent;
+  border: 0.5px solid var(--border);
+  color: var(--text-primary);
+  resize: none;
+  padding: 15px 10px;
+  font-size: 14px;
+  outline: none;
+  margin-bottom: 8px;
+  border-radius: 10px;
+  transition: border-color 0.3s ease;
+}
+
+.composer-content textarea:focus {
+  border-color: var(--accent);
+}
+
+.composer-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  flex-wrap: wrap;
+}
+
+.composer-actions select,
+.composer-actions button:not(.post-btn) {
+  background: var(--bg-secondary);
+  color: var(--text-primary);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 12px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.composer-actions select:focus,
+.composer-actions button:not(.post-btn):hover {
+  background: var(--border);
+}
+
+.post-btn {
+  background: var(--accent) !important;
+  color: var(--bg-primary) !important;
+  font-weight: 600;
+  width: 100px;
+  font-size: 15px !important;
+  border: none !important;
+  border-radius: 6px;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  margin-left: auto;
+}
+
+.post-btn:hover {
+  background: var(--accent-hover) !important;
+}
+
+/* ==============================================================
+   POSTS (Shared)
+   ============================================================== */
+.postbg {
+  background-color: var(--bg-tertiary);
+  padding: 10px;
+  border-radius: 10px;
+  transition: all 0.3s ease;
+}
+
+.post {
+  display: flex;
+  gap: 12px;
+  margin-bottom: 10px;
+  transition: all 0.3s ease;
+}
+
+.post-content-box {
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  padding: 15px;
+  flex: 1;
+  transition: all 0.3s ease;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+
+.user-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.username {
+  font-weight: bold;
+  font-size: 17px;
+  color: var(--text-primary);
+}
+
+.handle {
+  color: var(--text-secondary);
+  font-size: 10px;
+  margin-top: 2px;
+}
+
+.timestamp {
+  color: var(--text-secondary);
+  font-size: 10px;
+}
+
+.post-content {
+  margin-bottom: 12px;
+  line-height: 1.5;
+  font-size: 14px;
+  color: var(--text-primary);
+}
+
+.post-attachments {
+  margin-top: 10px;
+}
+
+.attachment-item img,
+.attachment-item video {
+  border-radius: 8px;
+}
+
+.post-actions-box {
+  background: var(--bg-secondary);
+  border-radius: 10px;
+  padding: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  color: var(--text-secondary);
+  font-size: 16px;
+  width: 50px;
+  transition: all 0.3s ease;
+}
+
+.action-icon {
+  cursor: pointer;
+  font-size: 20px;
+  transition: color 0.2s ease;
+  text-align: center;
+}
+
+.action-icon:hover {
+  color: var(--accent);
+}
+
+.action-item {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  cursor: pointer;
+  transition: color 0.2s ease;
+}
+
+.action-item:hover {
+  color: var(--accent);
+}
+
+.action-icon.liked {
+  color: var(--accent);
+}
+
+/* ==============================================================
+   RIGHT SIDEBAR (Desktop only)
+   ============================================================== */
+.right-sidebar {
+  width: 325px;
+  background: var(--bg-tertiary);
+  border-radius: 10px;
+  padding: 20px;
+  flex-shrink: 0;
+  overflow-y: auto;
+  max-height: calc(100vh - 60px - 70px);
+  transition: all 0.3s ease;
+  text-align: center;
+  scrollbar-width: thin;
+  scrollbar-color: var(--text-secondary) transparent;
+}
+
+.right-sidebar::-webkit-scrollbar {
+  width: 4px;
+}
+
+.right-sidebar::-webkit-scrollbar-thumb {
+  background: var(--text-secondary);
+  border-radius: 2px;
+}
+
+.right-sidebar::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.right-sidebar h3 {
+  margin: 0 0 15px 0;
+  font-size: 18px;
+  font-weight: bold;
+  color: var(--text-primary);
+}
+
+.news-item {
+  margin-bottom: 15px;
+  padding-bottom: 15px;
+  border-bottom: 1px solid var(--border);
+}
+
+.news-item h4 {
+  margin: 0 0 5px 0;
+  color: var(--text-primary);
+}
+
+.news-item p {
+  margin: 0;
+  color: var(--text-secondary);
+  font-size: 14px;
+}
+
+/* ==============================================================
+   DOCK (Shared)
+   ============================================================== */
+.dock-container {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  display: flex;
+  justify-content: center;
+  padding: 16px;
+  z-index: 1000;
+  background: var(--bg-primary);
+  transition: background-color 0.3s ease;
+}
+
+.dock {
+  display: flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  padding: 8px 16px;
+  box-shadow: 0 8px 32px var(--shadow);
+  border: 1px solid var(--border);
+  gap: 8px;
+  max-width: 450px;
+  margin: 0 auto;
+  transition: all 0.3s ease;
+}
+
+html.light .dock {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dock-button,
+.dock-grid-button {
+  padding: 10px 15px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-weight: 500;
+  font-size: 14px;
+  border: none;
+  cursor: pointer;
+  backdrop-filter: blur(8px);
+  transition: all 0.2s ease;
+}
+
+html.light .dock-button,
+html.light .dock-grid-button {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.dock-button:hover,
+.dock-grid-button:hover {
+  background: var(--accent);
+  color: var(--bg-primary);
+}
+
+.dock-button:active,
+.dock-grid-button:active {
+  transform: scale(0.95);
+}
+
+.dock-divider {
+  width: 2px;
+  height: 28px;
+  background: var(--border);
+  margin: 0 12px;
+  border-radius: 1px;
+}
+
+.grid-container {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 4px;
+}
+
+.grid-dot {
+  width: 8px;
+  height: 8px;
+  background-color: var(--accent);
+  border-radius: 50%;
+}
+
+/* Active state for dock buttons */
+.dock-button.active,
+.dock-grid-button.active {
+  background: var(--accent);
+  color: white;
+}
+
+/* ==============================================================
+   MOBILE VIEW – ≤768px (Exact mockup match)
+   ============================================================== */
+@media (max-width: 768px) {
+
+  /* Header – compact */
+  .home-header {
+    padding: 12px 16px;
+  }
+
+  .logo {
+    font-size: 20px;
+  }
+
+  .home-header nav {
+    display: none;
+  }
+
+  /* Composer – fixed under header */
+  .post-composer {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    right: 0;
+    z-index: 900;
+    background: var(--bg-primary);
+    padding: 12px 16px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+    border-bottom: 1px solid var(--border);
+    box-shadow: 0 2px 8px var(--shadow);
+  }
+
+  .avatar-placeholder {
+    width: 36px;
+    height: 36px;
+    background: var(--text-secondary);
+    border-radius: 50%;
+    flex-shrink: 0;
+  }
+
+  .composer-content textarea {
+    width: 100%;
+    background: transparent;
+    border: none;
+    color: var(--text-primary);
+    font-size: 15px;
+    resize: none;
+    outline: none;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+
+  .composer-content textarea::placeholder {
+    color: var(--text-secondary);
+  }
+
+  .composer-actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    align-items: center;
+    width: 100%;
+  }
+
+  .composer-actions select,
+  .composer-actions button:not(.post-btn) {
+    background: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 13px;
+    cursor: pointer;
+  }
+
+  .post-btn {
+    background: var(--accent) !important;
+    color: white !important;
+    font-weight: 600;
+    font-size: 14px !important;
+    border: none !important;
+    border-radius: 6px;
+    padding: 6px 16px;
+    cursor: pointer;
+    margin-left: auto;
+  }
+
+  .post-btn:hover {
+    background: var(--accent-hover) !important;
+  }
+
+  /* Feed – scroll under composer */
+  .feed {
+    height: calc(100vh - 60px - 130px - 70px);
+    overflow-y: auto;
+    padding: 16px;
+    padding-top: 140px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--text-secondary) transparent;
+  }
+
+  .feed::-webkit-scrollbar {
+    width: 4px;
+  }
+
+  .feed::-webkit-scrollbar-thumb {
+    background: var(--text-secondary);
+    border-radius: 2px;
+  }
+
+  .postbg {
+    background: transparent;
+  }
+
+  .post {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 16px;
+    background: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 12px;
+  }
+
+  .post-header img {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+  }
+
+  .username {
+    font-weight: 600;
+    font-size: 16px;
+  }
+
+  .handle {
+    font-size: 12px;
+  }
+
+  .timestamp {
+    font-size: 11px;
+    margin-left: auto;
+  }
+
+  .post-content {
+    font-size: 14px;
+  }
+
+  .post-actions-box {
+    width: 44px;
+    padding-top: 4px;
+  }
+
+  .action-icon {
+    font-size: 20px;
+  }
+
+  /* Hide sidebars */
+  .sidebar,
+  .right-sidebar {
+    display: none !important;
+  }
+
+  /* Dock – tighter */
+  .dock {
+    gap: 12px;
+    padding: 8px 16px;
+    max-width: 460px;
+  }
+
+  .dock-button,
+  .dock-grid-button {
+    padding: 8px 12px;
+    font-size: 13px;
+    background: transparent;
+  }
+}
+
+/* ==============================================================
+   ULTRA NARROW PHONES – ≤480px
+   ============================================================== */
+@media (max-width: 480px) {
+  .composer-actions {
+    gap: 4px;
+  }
+
+  .composer-actions button {
+    padding: 4px 8px;
+    font-size: 12px;
+  }
+
+  .post-btn {
+    padding: 5px 12px;
+    font-size: 13px;
+  }
+
+  .feed {
+    padding: 12px;
+    padding-top: 140px;
+  }
+
+  .post {
+    padding: 10px;
+  }
+}
+
+/* ==============================================================
+   THEME TOGGLE BUTTON
+   ============================================================== */
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+html.light .theme-toggle:hover {
+  background: rgba(0, 0, 0, 0.1);
+}

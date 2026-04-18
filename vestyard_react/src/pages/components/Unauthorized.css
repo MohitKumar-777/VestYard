@@ -1,0 +1,184 @@
+/* -------------------------------------------------
+   Unauthorized.css – Styles for Unauthorized.jsx
+   ------------------------------------------------- */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* -------------------------------------------------
+   Smooth Transitions
+   ------------------------------------------------- */
+html, body {
+  height: 100%;
+  font-family: 'Poppins', sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+/* -------------------------------------------------
+   Theme Variables – DARK (default)
+   ------------------------------------------------- */
+:root {
+  --bg-primary: #000000;
+  --bg-panel: #111111;
+  --bg-card: #222222;
+  --text-primary: #ffffff;
+  --text-secondary: #cccccc;
+  --text-muted: #888888;
+  --accent: #ff6c2b;
+  --accent-hover: #e66a00;
+  --border: #333333;
+  --border-light: #444444;
+  --shadow: rgba(0, 0, 0, .3);
+}
+
+/* -------------------------------------------------
+   Theme Variables – LIGHT MODE
+   ------------------------------------------------- */
+html.light {
+  --bg-primary: #ffffff;
+  --bg-panel: #f8f8f8;
+  --bg-card: #ffffff;
+  --text-primary: #222222;
+  --text-secondary: #555555;
+  --text-muted: #777777;
+  --accent: #ff6c2b;
+  --accent-hover: #e66a00;
+  --border: #dddddd;
+  --border-light: #eeeeee;
+  --shadow: rgba(0, 0, 0, .1);
+}
+
+/* -------------------------------------------------
+   Root Container
+   ------------------------------------------------- */
+.unauthorized-container {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background: var(--bg-primary);
+  color: var(--text-primary);
+}
+
+/* -------------------------------------------------
+   Header
+   ------------------------------------------------- */
+.unauthorized-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 20px;
+  background: var(--bg-panel);
+  border-bottom: 1px solid var(--border);
+  position: relative;
+  z-index: 10;
+  transition: background 0.3s ease;
+}
+
+.unauthorized-header .logo {
+  font-size: 22px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+.theme-switch-container {
+  display: flex;
+  align-items: center;
+}
+
+/* -------------------------------------------------
+   Main Content
+   ------------------------------------------------- */
+.unauthorized-content {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  background: var(--bg-primary);
+  text-align: center;
+}
+
+.unauthorized-heading {
+  font-size: 36px;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 16px;
+}
+
+.unauthorized-message {
+  font-size: 16px;
+  color: var(--text-secondary);
+  margin-bottom: 24px;
+  max-width: 400px;
+}
+
+.unauthorized-button {
+  padding: 12px 24px;
+  background: var(--accent);
+  color: var(--bg-primary);
+  border: none;
+  border-radius: 12px;
+  font-size: 16px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s ease, transform 0.2s ease;
+}
+
+.unauthorized-button:hover {
+  background: var(--accent-hover);
+  transform: scale(1.05);
+}
+
+/* -------------------------------------------------
+   Theme Toggle Button
+   ------------------------------------------------- */
+.theme-toggle {
+  background: none;
+  border: none;
+  color: var(--text-primary);
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.theme-toggle:hover {
+  background: rgba(255, 255, 255, .15);
+}
+
+html.light .theme-toggle:hover {
+  background: rgba(0, 0, 0, .1);
+}
+
+/* -------------------------------------------------
+   Responsive
+   ------------------------------------------------- */
+@media (max-width: 768px) {
+  .unauthorized-heading {
+    font-size: 28px;
+  }
+  .unauthorized-message {
+    font-size: 14px;
+  }
+  .unauthorized-button {
+    padding: 10px 20px;
+    font-size: 14px;
+  }
+}
+
+@media (max-width: 480px) {
+  .unauthorized-header {
+    padding: 10px 12px;
+  }
+  .unauthorized-header .logo {
+    font-size: 20px;
+  }
+}

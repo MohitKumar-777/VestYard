@@ -1,0 +1,98 @@
+/* Scoped Store Styles */
+.store-scope {
+    /* Color Palette */
+    --primary: #ff5a1f;
+    --primary-hover: #6c2bd9;
+    --secondary: #ff5a1f;
+    --background: #f9fafb;
+    --surface: #ffffff;
+    --text-main: #1f2937;
+    --text-muted: #6b7280;
+    --border: #e5e7eb;
+    --danger: #e02424;
+    --success: #0e9f6e;
+    --warning: #ff5a1f;
+
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+
+    /* Typography */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --text-xs: 0.75rem;
+    --text-sm: 0.875rem;
+    --text-base: 1rem;
+    --text-lg: 1.125rem;
+    --text-xl: 1.25rem;
+    --text-2xl: 1.5rem;
+
+    /* Base Styles mapped to scope */
+    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--text-main);
+    line-height: 1.5;
+    -webkit-font-smoothing: antialiased;
+}
+
+.store-scope *,
+.store-scope *::before,
+.store-scope *::after {
+    box-sizing: border-box;
+    /* margin: 0; padding: 0; - Removing aggressive reset to be safe, or scope if strictly needed */
+}
+
+/* Images within scope */
+.store-scope img {
+    max-width: 100%;
+    height: auto;
+    display: block;
+}
+
+.store-scope button {
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.store-scope a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Utility Classes (Scoped) */
+.store-scope .container {
+    width: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-md);
+}
+
+.store-scope .flex {
+    display: flex;
+}
+
+.store-scope .flex-col {
+    flex-direction: column;
+}
+
+.store-scope .items-center {
+    align-items: center;
+}
+
+.store-scope .justify-between {
+    justify-content: space-between;
+}
+
+.store-scope .justify-center {
+    justify-content: center;
+}
+
+.store-scope .grid {
+    display: grid;
+}
+
+.store-scope .hidden {
+    display: none;
+}

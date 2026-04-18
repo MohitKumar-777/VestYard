@@ -1,0 +1,442 @@
+body {
+    padding: 0;
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    /* Changed to Poppins */
+    height: 100vh;
+    width: 100vw;
+}
+
+.bg {
+    float: left;
+    height: 100vh;
+    width: 45vw;
+    background-color: black;
+}
+
+.bg2 {
+    float: right;
+    height: 100vh;
+    width: 55vw;
+    background-color: rgba(0, 0, 0, 0.055);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.box {
+    background-color: rgb(255, 255, 255);
+    width: 30vw;
+    height: 45vh;
+    border-radius: 2vh;
+    box-shadow: 0px 0px 20px 15px rgba(0, 0, 0, 0.188);
+}
+
+.top {
+    text-align: center;
+    font-weight: bold;
+    width: 30vw;
+    font-size: 2rem;
+    margin-top: 4vh;
+    color: black;
+    /* Changed to black */
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.email {
+    margin-left: 2vw;
+    margin-top: 15vh;
+}
+
+#emailin {
+    margin-left: 2vw;
+
+}
+
+#mail {
+    margin-top: 10vh;
+    border: 1px solid rgba(0, 0, 0, 0.286);
+    width: 25vw;
+    height: 5.5vh;
+    font-family: 'Poppins', sans-serif;
+    /* Changed to Poppins */
+    padding-left: .4vw;
+    border-radius: 1vh;
+}
+
+.pass {
+    margin-left: 2vw;
+    margin-top: 2vh;
+
+}
+
+#passin {
+    margin-top: 2vh;
+    margin-left: 2vw;
+
+}
+
+#pass {
+    border: 1px solid rgba(0, 0, 0, 0.282);
+    width: 25vw;
+    height: 5.5vh;
+    font-family: 'Poppins', sans-serif;
+    /* Changed to Poppins */
+    padding-left: .4vw;
+    border-radius: 1vh;
+}
+
+#oxo {
+    margin-left: 2.2vw;
+    margin-top: 2vh;
+    font-size: .8rem;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+
+}
+
+#oxo:hover {
+    cursor: pointer;
+    text-decoration: underline;
+
+}
+
+.login {
+
+    display: flex;
+    justify-content: center;
+    width: 26vw;
+    height: 6vh;
+    align-items: center;
+    background-color: rgb(255, 145, 0);
+    margin-left: 2vw;
+    margin-top: 2vh;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.separator {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    color: #666;
+    margin: 2vh 0;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.separator::before,
+.separator::after {
+    content: '';
+    flex: 1;
+    border-bottom: 0.05rem solid #ccc;
+}
+
+.separator::before {
+    margin-right: 1rem;
+}
+
+.separator::after {
+    margin-left: 1rem;
+}
+
+.login-button {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1rem 1.5rem;
+    margin-top: 1rem;
+    font-size: 1rem;
+    border: 0.05rem solid #ddd;
+    border-radius: 0.5rem;
+    background-color: white;
+    cursor: pointer;
+    transition: background-color 0.2s ease-in-out;
+    width: 20vw;
+    margin-left: 4vw;
+    height: 2vh;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.login-button:hover {
+    background-color: #f0f0f0;
+}
+
+.login-button img {
+    width: 1.5rem;
+    height: 1.5rem;
+}
+
+.title {
+    color: white;
+    font-weight: bold;
+    font-size: 4rem;
+    margin-top: 30vh;
+    margin-left: 5vw;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+
+}
+
+.t22 {
+    transform: translate(0px, -4vh);
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.t3 {
+    color: white;
+    margin-left: 5.2vw;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+
+}
+
+.t3:hover {
+    cursor: pointer;
+    text-decoration: underline;
+    color: rgb(255, 145, 0);
+
+}
+
+.logo img {
+    width: 10vw;
+    padding-top: 4vh;
+    margin-left: 3vw;
+
+    background: transparent !important;
+    border: none !important;
+    box-shadow: none !important;
+}
+
+.in {
+    display: flex;
+    margin-left: 2vw;
+    gap: 1.3vw;
+    margin-top: 4vh;
+}
+
+.here {
+    width: 3vw;
+    height: 7vh;
+    border-radius: 1vh;
+    border: 1px solid rgba(0, 0, 0, 0.321);
+    scale: 1;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+}
+
+.input-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 10px;
+    margin-top: 40px;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.verify-button {
+    background-color: rgb(255, 145, 0);
+    color: white;
+    border: none;
+    padding: 12px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    transition: background-color 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.verify-button:hover {
+    background-color: rgb(230, 130, 0);
+}
+
+#otp {
+    width: 400px;
+    height: 50px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 0;
+    background: transparent;
+    color: black;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+#otp::placeholder {
+    color: #666;
+    transition: color 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+#otp:focus::placeholder {
+    color: transparent;
+}
+
+.continue-btn {
+    gap: 10px;
+    width: 402px;
+    height: 40px;
+    background-color: rgb(255, 145, 0);
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.continue-btn:hover {
+    background-color: rgb(230, 130, 0);
+}
+
+.resend-container {
+    margin-top: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.resend-container span {
+    color: #666;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.resend-otp {
+    color: rgb(255, 145, 0);
+    text-decoration: none;
+    cursor: pointer;
+    transition: color 0.3s ease;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.resend-otp:hover {
+    color: rgb(230, 130, 0);
+}
+
+/* Remove the previous OTP boxes styles if they exist */
+.in {
+    display: none;
+}
+
+#otp {
+    width: 400px;
+    height: 50px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 0;
+    background: transparent;
+    color: black;
+    outline: none;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+#otp:focus::placeholder {
+    color: transparent;
+}
+
+.resend-container {
+    margin-top: 20px;
+    text-align: center;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.resend-container span {
+    color: #666;
+    font-family: 'Poppins', sans-serif;
+    /* Added Poppins */
+}
+
+.resend-otp:hover {
+    color: #ff6c2b;
+}
+
+.in {
+    display: none;
+}
+
+.otp-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-color: var(--background-color);
+}
+
+.otp-box {
+  background-color: var(--card-background);
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+  width: 100%;
+  max-width: 400px;
+}
+
+.otp-box h2 {
+  color: var(--text-color);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.otp-box p {
+  color: var(--text-secondary);
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.otp-box input {
+  width: 100%;
+  padding: 0.8rem;
+  margin-bottom: 1rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  font-size: 1rem;
+  background-color: var(--input-background);
+  color: var(--text-color);
+}
+
+.otp-box button {
+  width: 100%;
+  padding: 0.8rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.otp-box button:hover {
+  background-color: var(--primary-color-dark);
+}
+
+.error-message {
+  color: #dc3545;
+  margin-bottom: 1rem;
+  text-align: center;
+  padding: 0.5rem;
+  background-color: rgba(220, 53, 69, 0.1);
+  border-radius: 4px;
+}

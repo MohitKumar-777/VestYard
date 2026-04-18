@@ -1,0 +1,125 @@
+.product-details-section {
+    overflow: hidden;
+    color: var(--text-main);
+}
+
+.product-details-container {
+    padding: 6rem 1.25rem;
+    /* py-24 px-5 */
+    margin: 0 auto;
+    max-width: 1280px;
+}
+
+.product-details-wrapper {
+    display: flex;
+    flex-wrap: wrap;
+    margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+    .product-details-wrapper {
+        width: 80%;
+        /* lg:w-4/5 */
+    }
+}
+
+.product-details-image {
+    width: 100%;
+    height: 16rem;
+    /* h-64 */
+    object-fit: contain;
+    object-position: center;
+    border-radius: 0.25rem;
+}
+
+@media (min-width: 768px) {
+    .product-details-image {
+        object-fit: cover;
+    }
+}
+
+@media (min-width: 1024px) {
+    .product-details-image {
+        width: 50%;
+        /* lg:w-1/2 */
+        height: auto;
+    }
+}
+
+.product-details-content {
+    width: 100%;
+    margin-top: 1.5rem;
+    /* mt-6 */
+}
+
+@media (min-width: 1024px) {
+    .product-details-content {
+        width: 50%;
+        /* lg:w-1/2 */
+        padding-left: 2.5rem;
+        /* lg:pl-10 */
+        padding-top: 1.5rem;
+        /* lg:py-6 */
+        margin-top: 0;
+    }
+}
+
+.product-details-title {
+    font-size: 1.875rem;
+    /* text-3xl */
+    font-weight: 500;
+    margin-bottom: 0.25rem;
+}
+
+.product-details-rating {
+    display: flex;
+    margin-bottom: 1rem;
+}
+
+.rating-wrapper {
+    display: flex;
+    align-items: center;
+}
+
+.rating-count {
+    margin-left: 0.75rem;
+}
+
+.product-details-description {
+    line-height: 1.625;
+    padding-bottom: 1.5rem;
+    border-bottom: 2px solid var(--border);
+    margin-bottom: 1.5rem;
+}
+
+.product-details-actions {
+    display: flex;
+    margin-top: 1rem;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.product-details-price {
+    font-size: 1.5rem;
+    /* text-2xl */
+    font-weight: 500;
+}
+
+.product-details-btn {
+    border: none;
+    border-radius: 0.25rem;
+    padding: 0.5rem 1.5rem;
+    background-color: var(--primary);
+    color: white;
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.product-details-btn:hover {
+    background-color: var(--primary-hover);
+}
+
+.product-details-btn:focus {
+    outline: none;
+}

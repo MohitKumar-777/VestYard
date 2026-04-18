@@ -1,0 +1,11 @@
+{
+  "name": "vestyard",
+  "version": "1.0.0",
+  "description": "VestYard monorepo",
+  "scripts": {
+    "start": "concurrently \"npm start --prefix VestYard_Backend\" \"npm start --prefix vestyard_react\""
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}
